@@ -1,44 +1,55 @@
 function alphabetWar(fight) {
-  const left = { w: 4, p: 3, b: 2, s: 1, t: 0 };
-  const right = { m: 4, q: 3, d: 2, z: 1, j: 0 };
+  const leftLetters = { w: 4, p: 3, b: 2, s: 1, t: 0 };
+  const rightLetters = { m: 4, q: 3, d: 2, z: 1, j: 0 };
   
-  const leftToRight = { 4: 'm', 3: 'q', 2: 'd', 1: 'z' };
-  const rightToLeft = { 4: 'w', 3: 'p', 2: 'b', 1: 's' };
+  const leftConvert = { m: 'w', q: 'p', d: 'b', z: 's' };
+  const rightConvert = { w: 'm', p: 'q', b: 'd', s: 'z' };
   
-  const chars = fight.split('');
+  function hasBothTAndJ(arr, idx) {
+    const hasT = (idx > 0 && arr[idx - 1] === 't') || (idx < arr.length - 1 && arr[idx + 1] === 't');
+    const hasJ = (idx > 0 && arr[idx - 1] === 'j') || (idx < arr.length - 1 && arr[idx + 1] === 'j');
+    return hasT && hasJ;
+  }
   
-  const hasBothPriests = (index) => {
-    const hasLeft = index > 0 && (chars[index - 1] === 't' || chars[index - 1] === 'j');
-    const hasRight = index < chars.length - 1 && (chars[index + 1] === 't' || chars[index + 1] === 'j');
-    return hasLeft && hasRight;
-  };
+  let letters = fight.split('');
   
-  for (let i = 0; i < chars.length; i++) {
-    if (chars[i] === 't') {
-      if (i > 0 && chars[i-1] in right && chars[i-1] !== 'j' && !hasBothPriests(i-1)) {
-        chars[i-1] = rightToLeft[right[chars[i-1]]];
+  for (let i = 0; i < letters.length; i++) {
+    if (letters[i] === 't') {
+      if (i > 0 && rightLetters[letters[i - 1]] && letters[i - 1] !== 'j' && letters[i - 1] !== 't') {
+        if (!hasBothTAndJ(letters, i - 1)) {
+          letters[i - 1] = leftConvert[letters[i - 1]];
+        }
       }
-      if (i < chars.length - 1 && chars[i+1] in right && chars[i+1] !== 'j' && !hasBothPriests(i+1)) {
-        chars[i+1] = rightToLeft[right[chars[i+1]]];
+      if (i < letters.length - 1 && rightLetters[letters[i + 1]] && letters[i + 1] !== 'j' && letters[i + 1] !== 't') {
+        if (!hasBothTAndJ(letters, i + 1)) {
+          letters[i + 1] = leftConvert[letters[i + 1]];
+        }
       }
-    } else if (chars[i] === 'j') {
-      if (i > 0 && chars[i-1] in left && chars[i-1] !== 't' && !hasBothPriests(i-1)) {
-        chars[i-1] = leftToRight[left[chars[i-1]]];
+    } else if (letters[i] === 'j') {
+      if (i > 0 && leftLetters[letters[i - 1]] && letters[i - 1] !== 't' && letters[i - 1] !== 'j') {
+        if (!hasBothTAndJ(letters, i - 1)) {
+          letters[i - 1] = rightConvert[letters[i - 1]];
+        }
       }
-      if (i < chars.length - 1 && chars[i+1] in left && chars[i+1] !== 't' && !hasBothPriests(i+1)) {
-        chars[i+1] = leftToRight[left[chars[i+1]]];
+      if (i < letters.length - 1 && leftLetters[letters[i + 1]] && letters[i + 1] !== 't' && letters[i + 1] !== 'j') {
+        if (!hasBothTAndJ(letters, i + 1)) {
+          letters[i + 1] = rightConvert[letters[i + 1]];
+        }
       }
     }
   }
   
   let leftScore = 0, rightScore = 0;
-  
-  for (const char of chars) {
-    if (char in left) leftScore += left[char];
-    else if (char in right) rightScore += right[char];
+  for (let letter of letters) {
+    leftScore += leftLetters[letter] || 0;
+    rightScore += rightLetters[letter] || 0;
   }
   
-  if (leftScore > rightScore) return "Left side wins!";
-  if (rightScore > leftScore) return "Right side wins!";
-  return "Let's fight again!";
+  if (leftScore > rightScore) {
+    return "Left side wins!";
+  } else if (rightScore > leftScore) {
+    return "Right side wins!";
+  } else {
+    return "Let's fight again!";
+  }
 }
