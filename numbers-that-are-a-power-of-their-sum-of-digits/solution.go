@@ -1,36 +1,34 @@
 package main
 
-func PowerOfDigitSum(n int) int {
+func NthNumber(n int) int {
 	count := 0
 	num := 10
 
 	for {
-		if isPowerOfDigitSum(num) {
-			count++
-			if count == n {
-				return num
+		digitSum := 0
+		temp := num
+		for temp > 0 {
+			digitSum += temp % 10
+			temp /= 10
+		}
+
+		if digitSum > 1 {
+			power := 1
+			for {
+				power *= digitSum
+				if power == num {
+					count++
+					if count == n {
+						return num
+					}
+					break
+				}
+				if power > num {
+					break
+				}
 			}
 		}
+
 		num++
 	}
-}
-
-func isPowerOfDigitSum(num int) bool {
-	digitSum := 0
-	temp := num
-	for temp > 0 {
-		digitSum += temp % 10
-		temp /= 10
-	}
-
-	if digitSum == 0 {
-		return false
-	}
-
-	power := digitSum
-	for power < num {
-		power *= digitSum
-	}
-
-	return power == num
 }
