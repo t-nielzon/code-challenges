@@ -1,23 +1,32 @@
+// solution.go
 package main
 
-func Josephus(items []interface{}, k int) []interface{} {
+func josephus(items []int, k int) []int {
 	if len(items) == 0 {
-		return []interface{}{}
+		return []int{}
 	}
-
-	result := []interface{}{}
-	arr := make([]interface{}, len(items))
-	copy(arr, items)
-
-	index := 0
-	for len(arr) > 0 {
-		index = (index + k - 1) % len(arr)
-		result = append(result, arr[index])
-		arr = append(arr[:index], arr[index+1:]...)
-		if len(arr) > 0 {
-			index = index % len(arr)
+	
+	result := []int{}
+	list := make([]int, len(items))
+	copy(list, items)
+	
+	currentIndex := 0
+	
+	for len(list) > 0 {
+		// count k positions from current, wrapping around
+		currentIndex = (currentIndex + k - 1) % len(list)
+		
+		// add element at calculated index to result
+		result = append(result, list[currentIndex])
+		
+		// remove element from list
+		list = append(list[:currentIndex], list[currentIndex+1:]...)
+		
+		// wrap to 0 if index is now beyond list bounds
+		if len(list) > 0 && currentIndex >= len(list) {
+			currentIndex = 0
 		}
 	}
-
+	
 	return result
 }
