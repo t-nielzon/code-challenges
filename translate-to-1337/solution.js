@@ -1,4 +1,4 @@
-function to_leet(text) {
+function toLeet(str) {
   const scroll = {
     a: ['4', '@'],
     b: ['|3', '8'],
@@ -25,19 +25,24 @@ function to_leet(text) {
     z: ['(\\)']
   };
   
-  const indices = {};
   let result = '';
+  let lastChar = null;
+  let lastKeyIndex = -1;
   
-  for (const char of text) {
+  for (const char of str) {
     if (char === ' ') {
       result += ' ';
     } else if (scroll[char]) {
-      if (!indices[char]) {
-        indices[char] = 0;
+      const keys = scroll[char];
+      let keyIndex = 0;
+      
+      if (char === lastChar && keys.length > 1) {
+        keyIndex = (lastKeyIndex + 1) % keys.length;
       }
-      const options = scroll[char];
-      result += options[indices[char] % options.length];
-      indices[char]++;
+      
+      result += keys[keyIndex];
+      lastChar = char;
+      lastKeyIndex = keyIndex;
     } else {
       result += char;
     }
