@@ -1,23 +1,16 @@
-function findNumber(sums) {
-  if (sums.length === 0) {
-    return 0;
-  }
+function solve(sums) {
+  const len = sums.length;
+  const n = (1 + Math.sqrt(1 + 8 * len)) / 2;
   
-  // Calculate number of digits from the number of sums
-  let numDigits = 2;
-  while (numDigits * (numDigits - 1) / 2 < sums.length) {
-    numDigits++;
-  }
+  if (!Number.isInteger(n)) return null;
   
-  // Try each possible first digit
-  const startDigit = numDigits > 1 ? 1 : 0;
-  for (let firstDigit = startDigit; firstDigit <= 9; firstDigit++) {
-    const digits = [firstDigit];
+  for (let d0 = 0; d0 <= 9; d0++) {
+    const digits = [d0];
     let valid = true;
     
-    // Derive remaining digits from first digit and sums
-    for (let i = 1; i < numDigits; i++) {
-      const digit = sums[i - 1] - firstDigit;
+    // extract remaining digits from first n-1 sums
+    for (let i = 1; i < n; i++) {
+      const digit = sums[i - 1] - d0;
       if (digit < 0 || digit > 9) {
         valid = false;
         break;
@@ -27,14 +20,15 @@ function findNumber(sums) {
     
     if (!valid) continue;
     
-    // Verify the solution
+    // verify all pairwise sums match
     let sumIndex = 0;
-    for (let i = 0; i < numDigits; i++) {
-      for (let j = i + 1; j < numDigits; j++) {
-        if (digits[i] + digits[j] !== sums[sumIndex++]) {
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        if (digits[i] + digits[j] !== sums[sumIndex]) {
           valid = false;
           break;
         }
+        sumIndex++;
       }
       if (!valid) break;
     }
@@ -44,5 +38,5 @@ function findNumber(sums) {
     }
   }
   
-  return 0;
+  return null;
 }
