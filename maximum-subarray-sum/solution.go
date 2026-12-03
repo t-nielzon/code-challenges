@@ -1,20 +1,18 @@
 package main
 
-func MaxSumSubarray(numbers []int) int {
+func MaxSequence(arr []int) int {
 	maxCurrent := 0
 	maxGlobal := 0
-
-	for _, num := range numbers {
-		maxCurrent = max(0, maxCurrent+num)
-		maxGlobal = max(maxGlobal, maxCurrent)
+	
+	for _, num := range arr {
+		maxCurrent = maxCurrent + num
+		if maxCurrent < 0 {
+			maxCurrent = 0
+		}
+		if maxCurrent > maxGlobal {
+			maxGlobal = maxCurrent
+		}
 	}
-
+	
 	return maxGlobal
-}
-
-func max(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
 }
