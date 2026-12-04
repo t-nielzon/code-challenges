@@ -1,8 +1,12 @@
-const md5 = require('js-md5');
+const crypto = require('crypto');
 
-function crack(hash) {
+function crackPin(hash) {
   for (let i = 0; i <= 99999; i++) {
     const pin = String(i).padStart(5, '0');
-    if (md5(pin) === hash) return pin;
+    const pinHash = crypto.createHash('md5').update(pin).digest('hex');
+    if (pinHash === hash) {
+      return pin;
+    }
   }
+  return null;
 }
