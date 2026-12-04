@@ -1,4 +1,4 @@
-package main
+// problem.go
 
 /*
 ISBN-10 Validation
@@ -14,8 +14,20 @@ position : 1 2 3 4 5 6 7 8 9 10
 
 This is a valid ISBN, because:
 (1*1 + 1*2 + 1*3 + 2*4 + 2*5 + 2*6 + 3*7 + 3*8 + 3*9 + 9*10) % 11 = 0
+
+Examples:
+1112223339   -->  true
+111222333    -->  false
+1112223339X  -->  false
+1234554321   -->  true
+1234512345   -->  false
+048665088X   -->  true
+X123456788   -->  false
 */
 
-func IsValidISBN10(isbn string) bool {
+package main
+
+func IsValidISBN(isbn string) bool {
+	// TODO: implement
 	return false
 }
