@@ -1,77 +1,84 @@
-package kata
+package main
 
 import "strings"
 
-func Diag2Sym(s string) string {
-	grid := stringToGrid(s)
-	n := len(grid)
-	result := make([][]rune, n)
-	for i := 0; i < n; i++ {
-		result[i] = make([]rune, n)
+func parseGrid(s string) [][]string {
+	lines := strings.Split(s, "\n")
+	grid := make([][]string, len(lines))
+	for i, line := range lines {
+		grid[i] = strings.Split(line, "")
 	}
+	return grid
+}
 
+func gridToString(grid [][]string) string {
+	var result strings.Builder
+	for i, row := range grid {
+		if i > 0 {
+			result.WriteString("\n")
+		}
+		result.WriteString(strings.Join(row, ""))
+	}
+	return result.String()
+}
+
+func diag_2_sym(s string) string {
+	grid := parseGrid(s)
+	n := len(grid)
+	result := make([][]string, n)
+	for i := range result {
+		result[i] = make([]string, n)
+	}
+	
 	for i := 0; i < n; i++ {
 		for j := 0; j < n; j++ {
 			result[i][j] = grid[n-1-j][n-1-i]
 		}
 	}
-
+	
 	return gridToString(result)
 }
 
-func Rot90Counter(s string) string {
-	grid := stringToGrid(s)
+func rot_90_counter(s string) string {
+	grid := parseGrid(s)
 	n := len(grid)
-	result := make([][]rune, n)
-	for i := 0; i < n; i++ {
-		result[i] = make([]rune, n)
+	result := make([][]string, n)
+	for i := range result {
+		result[i] = make([]string, n)
 	}
-
+	
 	for i := 0; i < n; i++ {
 		for j := 0; j < n; j++ {
 			result[i][j] = grid[j][n-1-i]
 		}
 	}
-
+	
 	return gridToString(result)
 }
 
-func SelfieDiag2Counterclock(s string) string {
-	diag := Diag2Sym(s)
-	rot := Rot90Counter(s)
-
-	originalLines := strings.Split(s, "\n")
-	diagLines := strings.Split(diag, "\n")
-	rotLines := strings.Split(rot, "\n")
-
-	result := make([]string, len(originalLines))
-	for i := 0; i < len(originalLines); i++ {
-		result[i] = originalLines[i] + "|" + diagLines[i] + "|" + rotLines[i]
+func selfie_diag2_counterclock(s string) string {
+	diag2 := diag_2_sym(s)
+	rot90 := rot_90_counter(s)
+	
+	origLines := strings.Split(s, "\n")
+	diag2Lines := strings.Split(diag2, "\n")
+	rot90Lines := strings.Split(rot90, "\n")
+	
+	var result strings.Builder
+	for i := 0; i < len(origLines); i++ {
+		if i > 0 {
+			result.WriteString("\n")
+		}
+		result.WriteString(origLines[i])
+		result.WriteString("|")
+		result.WriteString(diag2Lines[i])
+		result.WriteString("|")
+		result.WriteString(rot90Lines[i])
 	}
-
-	return strings.Join(result, "\n")
+	
+	return result.String()
 }
 
-type TransformFunc func(string) string
-
-func Oper(fct TransformFunc, s string) string {
+func oper(fct func(string) string, s string) string {
 	return fct(s)
-}
-
-func stringToGrid(s string) [][]rune {
-	lines := strings.Split(s, "\n")
-	n := len(lines)
-	grid := make([][]rune, n)
-	for i := 0; i < n; i++ {
-		grid[i] = []rune(lines[i])
-	}
-	return grid
-}
-
-func gridToString(grid [][]rune) string {
-	lines := make([]string, len(grid))
-	for i := 0; i < len(grid); i++ {
-		lines[i] = string(grid[i])
-	}
-	return strings.Join(lines, "\n")
 }
