@@ -1,41 +1,49 @@
-package main
+package kata
 
 import (
 	"strconv"
 	"strings"
 )
 
-func SimpleAssemblerInterpreter(program []string) map[string]int {
+func Interpret(instructions []string) map[string]int {
 	registers := make(map[string]int)
+	pc := 0
 
-	getValue := func(s string) int {
-		// check if it's a register (single lowercase letter)
-		if len(s) == 1 && s[0] >= 'a' && s[0] <= 'z' {
-			return registers[s]
-		}
-		// otherwise parse as integer constant
-		val, _ := strconv.Atoi(s)
-		return val
-	}
-
-	for i := 0; i < len(program); i++ {
-		parts := strings.Fields(program[i])
+	for pc < len(instructions) {
+		parts := strings.Fields(instructions[pc])
 		cmd := parts[0]
 
 		switch cmd {
 		case "mov":
-			registers[parts[1]] = getValue(parts[2])
+			x := parts[1]
+			y := getValue(parts[2], registers)
+			registers[x] = y
+			pc++
 		case "inc":
-			registers[parts[1]]++
+			x := parts[1]
+			registers[x]++
+			pc++
 		case "dec":
-			registers[parts[1]]--
+			x := parts[1]
+			registers[x]--
+			pc++
 		case "jnz":
-			if getValue(parts[1]) != 0 {
-				// jump y steps; adjust by -1 since loop increments i by 1
-				i += getValue(parts[2]) - 1
+			x := getValue(parts[1], registers)
+			y := getValue(parts[2], registers)
+			if x != 0 {
+				pc += y
+			} else {
+				pc++
 			}
 		}
 	}
 
 	return registers
+}
+
+func getValue(val string, registers map[string]int) int {
+	if num, err := strconv.Atoi(val); err == nil {
+		return num
+	}
+	return registers[val]
 }
