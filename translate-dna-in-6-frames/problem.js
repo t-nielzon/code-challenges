@@ -1,16 +1,19 @@
-/**
- * Translate DNA in 6 frames
- * 
- * In genetics, a reading frame divides a DNA sequence into consecutive 
- * non-overlapping triplets (codons). A single strand has 3 forward frames,
- * and the reverse complement strand provides 3 more reverse frames.
- * 
- * This function translates DNA on all 6 frames using the standard genetic code.
- * 
- * @param {string} dna - The DNA sequence
- * @param {number[]} frames - Array of frame numbers (1, 2, 3 for forward; -1, -2, -3 for reverse)
- * @returns {string[]} - Array of translated amino acid sequences
- */
-function translateDNA(dna, frames = [1, 2, 3, -1, -2, -3]) {
-  
+// problem.js
+/*
+In genetics a reading frame is a way to divide a sequence of nucleotides
+(DNA bases) into a set of consecutive non-overlapping triplets (codons).
+Each triplet is translated into an amino-acid to create proteins.
+
+A single DNA strand has 3 reading frames. A double-strand DNA has 3 more
+reading frames based on the reverse complement strand.
+
+Given a DNA sequence and an array of frame numbers, translate the DNA in
+the requested frames using the standard genetic code table.
+
+Valid frames: 1, 2, 3 (forward) and -1, -2, -3 (reverse complement)
+By default, all 6 frames should be translated.
+*/
+
+function translateDNA(sequence, frames = [1, 2, 3, -1, -2, -3]) {
+  // Implementation here
 }
