@@ -1,6 +1,6 @@
-package main
-
 /*
+Sum and Rest the Number with its Reversed and See What Happens
+
 The number 45 is the first integer in having this interesting property:
 the sum of the number with its reversed is divisible by the difference between them (absolute value).
 
@@ -9,23 +9,21 @@ abs(45 - 54) = 9
 99 is divisible by 9.
 
 The first terms of this special sequence are:
-n       a(n)
-1       45
-2       54
-3       495
-4       594
+n		a(n)
+1		45
+2		54
+3		495
+4		594
 
-Make the function that receives n, the ordinal number of the term and may give us the value of the term of the sequence.
+Make the function that receives n, the ordinal number of the term and may give us, the value of the term of the sequence.
 
 Important: Do not include numbers which, when reversed, have a leading zero, e.g.: 1890 reversed is 0981, so 1890 should not be included.
 
 Your code will be tested up to the first 65 terms, so you should think to optimize it as much as you can.
 
-Hint: I memoize, you memoize, he memoizes, ......they (of course) memoize
-
-Happy coding!!
+Hint: Memoize!
 */
 
-func Nthterm(n int) int {
-	return 0
+func SumAndRest(n int) int {
+
 }

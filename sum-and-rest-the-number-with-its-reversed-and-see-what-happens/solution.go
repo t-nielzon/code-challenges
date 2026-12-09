@@ -1,8 +1,32 @@
-package main
+var memo []int
 
-var memo = make(map[int]int)
-var currentIndex = 0
-var currentNum = 0
+func SumAndRest(n int) int {
+	if memo == nil {
+		memo = make([]int, 0)
+	}
+
+	num := 0
+	if len(memo) > 0 {
+		num = memo[len(memo)-1]
+	}
+
+	for len(memo) < n {
+		num++
+		if num%10 == 0 {
+			continue
+		}
+
+		reversed := reverseNumber(num)
+		sum := num + reversed
+		diff := abs(num - reversed)
+
+		if diff != 0 && sum%diff == 0 {
+			memo = append(memo, num)
+		}
+	}
+
+	return memo[n-1]
+}
 
 func reverseNumber(num int) int {
 	reversed := 0
@@ -13,37 +37,9 @@ func reverseNumber(num int) int {
 	return reversed
 }
 
-func hasSpecialProperty(num int) bool {
-	if num%10 == 0 {
-		return false
+func abs(x int) int {
+	if x < 0 {
+		return -x
 	}
-	
-	reversed := reverseNumber(num)
-	sum := num + reversed
-	diff := num - reversed
-	if diff < 0 {
-		diff = -diff
-	}
-	
-	if diff == 0 {
-		return false
-	}
-	
-	return sum%diff == 0
-}
-
-func Nthterm(n int) int {
-	if val, ok := memo[n]; ok {
-		return val
-	}
-	
-	for currentIndex < n {
-		currentNum++
-		if hasSpecialProperty(currentNum) {
-			currentIndex++
-			memo[currentIndex] = currentNum
-		}
-	}
-	
-	return memo[n]
+	return x
 }
