@@ -1,33 +1,31 @@
-package kata
+package main
 
 import "math"
 
-func nbMonths(startPriceOld int, startPriceNew int, savingPerMonth int, percentLossPerMonth float64) [2]int {
-	oldCarPrice := float64(startPriceOld)
-	newCarPrice := float64(startPriceNew)
-	savings := 0.0
-	month := 0
-	percentLoss := percentLossPerMonth
-	
-	if oldCarPrice >= newCarPrice {
-		return [2]int{0, int(math.Round(oldCarPrice - newCarPrice))}
+func NbMonths(startPriceOld, startPriceNew, savingPerMonth, percentLossByMonth float64) [2]int {
+	if startPriceOld >= startPriceNew {
+		return [2]int{0, int(math.Round(startPriceOld - startPriceNew))}
 	}
 	
-	for {
-		month++
-		
+	oldCar := startPriceOld
+	newCar := startPriceNew
+	savings := 0.0
+	percentLoss := percentLossByMonth
+	
+	for month := 1; month <= 1000; month++ {
 		if month%2 == 0 {
 			percentLoss += 0.5
 		}
 		
-		savings += float64(savingPerMonth)
+		oldCar *= (1 - percentLoss/100)
+		newCar *= (1 - percentLoss/100)
 		
-		oldCarPrice *= (1 - percentLoss/100)
-		newCarPrice *= (1 - percentLoss/100)
+		savings += savingPerMonth
 		
-		available := oldCarPrice + savings - newCarPrice
-		if available >= 0 {
-			return [2]int{month, int(math.Round(available))}
+		if oldCar+savings >= newCar {
+			return [2]int{month, int(math.Round(oldCar + savings - newCar))}
 		}
 	}
+	
+	return [2]int{-1, -1}
 }
