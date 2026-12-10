@@ -1,28 +1,51 @@
-package kata
+// solution.go
+package main
 
-import "math"
+import (
+	"math"
+)
 
-func Solve(a, b, c, alpha, beta, gamma int) []int {
-	const pi = 3.14159265358979323846
-
-	aR := float64(alpha) * pi / 180
-	bR := float64(beta) * pi / 180
-	gR := float64(gamma) * pi / 180
-
-	cx := float64(a)*math.Cos(aR) - float64(b)*math.Sin(bR) - float64(c)*math.Cos(gR)
-	cy := float64(a)*math.Sin(aR) + float64(b)*math.Cos(bR) - float64(c)*math.Sin(gR)
-
-	dist := math.Sqrt(cx*cx + cy*cy)
-	angle := math.Atan2(cy, cx) * 180 / pi
-	if angle < 0 {
-		angle += 360
+func solve(a, b, c, alpha, beta, gamma int) []int {
+	// Convert degrees to radians
+	toRad := func(deg int) float64 {
+		return float64(deg) * math.Pi / 180.0
 	}
-
-	distInt := int(math.Round(dist))
-	deg := int(math.Floor(angle))
-	minF := (angle - float64(deg)) * 60
-	minInt := int(math.Floor(minF))
-	sec := int(math.Floor((minF - float64(minInt)) * 60))
-
-	return []int{distInt, deg, minInt, sec}
+	
+	alphaRad := toRad(alpha)
+	betaRad := toRad(beta)
+	gammaRad := toRad(gamma)
+	
+	// Calculate position of C relative to O
+	// Point A: distance a from O at angle alpha
+	ax := float64(a) * math.Cos(alphaRad)
+	ay := float64(a) * math.Sin(alphaRad)
+	
+	// Point B: distance b from A at angle (alpha + beta)
+	bx := ax + float64(b)*math.Cos(alphaRad+betaRad)
+	by := ay + float64(b)*math.Sin(alphaRad+betaRad)
+	
+	// Point C: distance c from B at angle (alpha + beta + gamma)
+	cx := bx + float64(c)*math.Cos(alphaRad+betaRad+gammaRad)
+	cy := by + float64(c)*math.Sin(alphaRad+betaRad+gammaRad)
+	
+	// Distance CO
+	distance := math.Sqrt(cx*cx + cy*cy)
+	distanceInt := int(math.Round(distance))
+	
+	// Angle tOC in degrees
+	angleRad := math.Atan2(cy, cx)
+	angleDeg := angleRad * 180.0 / math.Pi
+	
+	// Normalize angle to [0, 360)
+	if angleDeg < 0 {
+		angleDeg += 360.0
+	}
+	
+	// Extract degrees, minutes, seconds
+	degrees := int(angleDeg)
+	remaining := (angleDeg - float64(degrees)) * 60.0
+	minutes := int(remaining)
+	seconds := int((remaining - float64(minutes)) * 60.0)
+	
+	return []int{distanceInt, degrees, minutes, seconds}
 }
