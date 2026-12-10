@@ -1,6 +1,5 @@
-// solution.js
-function sumOfDivisors(m, n) {
-  function getSumOfSquaredDivisors(num) {
+function recreationOne(m, n) {
+  function sumOfSquaredDivisors(num) {
     let sum = 0;
     for (let i = 1; i * i <= num; i++) {
       if (num % i === 0) {
@@ -20,9 +19,9 @@ function sumOfDivisors(m, n) {
   
   const result = [];
   for (let i = m; i <= n; i++) {
-    const squaredSum = getSumOfSquaredDivisors(i);
-    if (isPerfectSquare(squaredSum)) {
-      result.push([i, squaredSum]);
+    const sumSquares = sumOfSquaredDivisors(i);
+    if (isPerfectSquare(sumSquares)) {
+      result.push([i, sumSquares]);
     }
   }
   return result;
