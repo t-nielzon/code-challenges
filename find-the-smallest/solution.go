@@ -4,32 +4,33 @@ import (
 	"strconv"
 )
 
-func smallest(n int) [3]int {
+func Smallest(n int) [3]interface{} {
 	s := strconv.Itoa(n)
-	digits := []rune(s)
 	minNum := n
-	minI, minJ := 0, 0
+	minI := 0
+	minJ := 0
+	found := false
 	
-	for i := 0; i < len(digits); i++ {
-		for j := 0; j < len(digits); j++ {
-			temp := make([]rune, len(digits))
-			copy(temp, digits)
+	for i := 0; i < len(s); i++ {
+		for j := 0; j < len(s); j++ {
+			// Remove digit at i
+			intermediate := s[:i] + s[i+1:]
 			
-			digit := temp[i]
-			temp = append(temp[:i], temp[i+1:]...)
+			// Insert at j in the intermediate string
+			result := intermediate[:j] + string(s[i]) + intermediate[j:]
 			
-			temp = append(temp[:j], append([]rune{digit}, temp[j:]...)...)
+			// Convert to number
+			newNum, _ := strconv.Atoi(result)
 			
-			numStr := string(temp)
-			num, _ := strconv.Atoi(numStr)
-			
-			if num < minNum || (num == minNum && i < minI) || (num == minNum && i == minI && j < minJ) {
-				minNum = num
+			// Update minimum (minimize number, then i, then j)
+			if !found || newNum < minNum || (newNum == minNum && i < minI) || (newNum == minNum && i == minI && j < minJ) {
+				minNum = newNum
 				minI = i
 				minJ = j
+				found = true
 			}
 		}
 	}
 	
-	return [3]int{minNum, minI, minJ}
+	return [3]interface{}{minNum, minI, minJ}
 }
