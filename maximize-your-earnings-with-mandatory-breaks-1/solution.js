@@ -2,26 +2,26 @@ function maximizeEarnings(earnings, k) {
   const n = earnings.length;
   if (n === 0) return 0;
   
-  // dp[j] = max earnings with j consecutive working days ending at current day
-  // j=0 means we took a break at current day
-  let dp = new Array(k + 1).fill(Number.NEGATIVE_INFINITY);
-  dp[0] = 0;
-  dp[1] = earnings[0];
+  // dp[i][j] = max earnings up to day i with j consecutive work days ending at day i
+  // j = 0 means day i is a break day
+  const dp = Array.from({ length: n }, () => Array(k + 1).fill(-Infinity));
+  
+  // base case: day 0
+  dp[0][0] = 0; // take a break on day 0
+  dp[0][1] = earnings[0]; // work on day 0
   
   for (let i = 1; i < n; i++) {
-    let newDp = new Array(k + 1).fill(Number.NEGATIVE_INFINITY);
+    // option 1: take a break on day i (can transition from any previous state)
+    dp[i][0] = Math.max(...dp[i - 1]);
     
-    // take a break on day i (can transition from any previous state)
-    newDp[0] = Math.max(...dp);
+    // option 2: work on day i with 1 consecutive day (start new streak after break)
+    dp[i][1] = dp[i - 1][0] + earnings[i];
     
-    // work on day i
-    newDp[1] = dp[0] + earnings[i];
+    // option 3: work on day i with j > 1 consecutive days (continue streak)
     for (let j = 2; j <= k; j++) {
-      newDp[j] = dp[j-1] + earnings[i];
+      dp[i][j] = dp[i - 1][j - 1] + earnings[i];
     }
-    
-    dp = newDp;
   }
   
-  return Math.max(...dp);
+  return Math.max(...dp[n - 1]);
 }
