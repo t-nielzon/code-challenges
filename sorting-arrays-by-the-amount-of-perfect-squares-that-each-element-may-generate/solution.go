@@ -1,3 +1,4 @@
+// solution.go
 package main
 
 import (
@@ -7,69 +8,74 @@ import (
 )
 
 func SortByPerfsq(arr []int) []int {
-	cache := make(map[int]int)
-	
-	for _, num := range arr {
-		cache[num] = countPerfectSquares(num)
+	type numWithCount struct {
+		num   int
+		count int
 	}
 	
-	sort.Slice(arr, func(i, j int) bool {
-		countI := cache[arr[i]]
-		countJ := cache[arr[j]]
-		
-		if countI != countJ {
-			return countI > countJ
+	nums := make([]numWithCount, len(arr))
+	for i, num := range arr {
+		count := countPerfectSquares(num)
+		nums[i] = numWithCount{num, count}
+	}
+	
+	sort.Slice(nums, func(i, j int) bool {
+		if nums[i].count != nums[j].count {
+			return nums[i].count > nums[j].count
 		}
-		return arr[i] < arr[j]
+		return nums[i].num < nums[j].num
 	})
 	
-	return arr
+	result := make([]int, len(nums))
+	for i, nc := range nums {
+		result[i] = nc.num
+	}
+	return result
 }
 
 func countPerfectSquares(num int) int {
 	digits := strconv.Itoa(num)
-	perms := getPermutations(digits)
+	perms := generatePermutations(digits)
 	
-	perfSqs := make(map[int]bool)
+	perfectSquares := make(map[int]bool)
 	for _, perm := range perms {
-		val, _ := strconv.Atoi(perm)
-		if isPerfectSquare(val) {
-			perfSqs[val] = true
+		if val, err := strconv.Atoi(perm); err == nil {
+			if isPerfectSquare(val) {
+				perfectSquares[val] = true
+			}
 		}
 	}
 	
-	return len(perfSqs)
+	return len(perfectSquares)
 }
 
-func getPermutations(s string) []string {
-	var result []string
-	permute([]rune(s), 0, len(s)-1, &result)
-	
+func generatePermutations(s string) []string {
 	seen := make(map[string]bool)
-	var unique []string
-	for _, perm := range result {
-		if !seen[perm] {
-			seen[perm] = true
-			unique = append(unique, perm)
+	var result []string
+	var backtrack func([]rune, int)
+	backtrack = func(chars []rune, start int) {
+		if start == len(chars) {
+			perm := string(chars)
+			if !seen[perm] {
+				seen[perm] = true
+				result = append(result, perm)
+			}
+			return
+		}
+		for i := start; i < len(chars); i++ {
+			chars[start], chars[i] = chars[i], chars[start]
+			backtrack(chars, start+1)
+			chars[start], chars[i] = chars[i], chars[start]
 		}
 	}
-	
-	return unique
-}
-
-func permute(runes []rune, l, r int, result *[]string) {
-	if l == r {
-		*result = append(*result, string(runes))
-	} else {
-		for i := l; i <= r; i++ {
-			runes[l], runes[i] = runes[i], runes[l]
-			permute(runes, l+1, r, result)
-			runes[l], runes[i] = runes[i], runes[l]
-		}
-	}
+	backtrack([]rune(s), 0)
+	return result
 }
 
 func isPerfectSquare(num int) bool {
-	sqrt := int(math.Sqrt(float64(num)))
-	return sqrt*sqrt == num
+	if num < 0 {
+		return false
+	}
+	root := int(math.Sqrt(float64(num)))
+	return root*root == num
 }
