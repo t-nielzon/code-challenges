@@ -1,0 +1,13 @@
+/*
+ * Find the in-between point
+ * 
+ * Given three points (x1,y1,z1), (x2,y2,z2), and (x3,y3,z3) that lie on a 
+ * straight line in 3-dimensional space, determine which point lies in between 
+ * the other two.
+ * 
+ * Return 1, 2, or 3 to indicate which point is the in-between one.
+ */
+
+function findMiddlePoint(p1, p2, p3) {
+
+}
