@@ -1,12 +1,13 @@
-package kata
+package main
 
 func DigitalRoot(n int) int {
-	if n == 0 {
-		return 0
+	for n >= 10 {
+		sum := 0
+		for n > 0 {
+			sum += n % 10
+			n /= 10
+		}
+		n = sum
 	}
-	r := n % 9
-	if r == 0 {
-		return 9
-	}
-	return r
+	return n
 }
