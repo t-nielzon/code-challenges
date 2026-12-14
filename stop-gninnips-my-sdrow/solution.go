@@ -1,19 +1,19 @@
-package kata
+package main
 
 import "strings"
 
-func StopSpinningMyWords(str string) string {
+func SpinWords(str string) string {
 	words := strings.Split(str, " ")
 	for i, word := range words {
 		if len(word) >= 5 {
-			words[i] = reverseWord(word)
+			words[i] = reverseString(word)
 		}
 	}
 	return strings.Join(words, " ")
 }
 
-func reverseWord(word string) string {
-	runes := []rune(word)
+func reverseString(s string) string {
+	runes := []rune(s)
 	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
 		runes[i], runes[j] = runes[j], runes[i]
 	}
