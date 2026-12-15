@@ -1,27 +1,43 @@
 // solution.js
-function preOrder(node) {
-  if (!node) return [];
+
+function preorder(root) {
   const result = [];
-  result.push(node.data);
-  result.push(...preOrder(node.left));
-  result.push(...preOrder(node.right));
+  
+  function traverse(node) {
+    if (!node) return;
+    result.push(node.data);
+    traverse(node.left);
+    traverse(node.right);
+  }
+  
+  traverse(root);
   return result;
 }
 
-function inOrder(node) {
-  if (!node) return [];
+function inorder(root) {
   const result = [];
-  result.push(...inOrder(node.left));
-  result.push(node.data);
-  result.push(...inOrder(node.right));
+  
+  function traverse(node) {
+    if (!node) return;
+    traverse(node.left);
+    result.push(node.data);
+    traverse(node.right);
+  }
+  
+  traverse(root);
   return result;
 }
 
-function postOrder(node) {
-  if (!node) return [];
+function postorder(root) {
   const result = [];
-  result.push(...postOrder(node.left));
-  result.push(...postOrder(node.right));
-  result.push(node.data);
+  
+  function traverse(node) {
+    if (!node) return;
+    traverse(node.left);
+    traverse(node.right);
+    result.push(node.data);
+  }
+  
+  traverse(root);
   return result;
 }
