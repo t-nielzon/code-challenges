@@ -2,30 +2,34 @@ package main
 
 import "math"
 
-func NbMonths(startPriceOld, startPriceNew, savingPerMonth, percentLossByMonth float64) [2]int {
+func nbMonths(startPriceOld int, startPriceNew int, savingPerMonth int, percentLossByMonth float64) [2]int {
 	if startPriceOld >= startPriceNew {
-		return [2]int{0, int(math.Round(startPriceOld - startPriceNew))}
+		return [2]int{0, startPriceOld - startPriceNew}
 	}
-	
-	oldCar := startPriceOld
-	newCar := startPriceNew
-	savings := 0.0
-	percentLoss := percentLossByMonth
-	
-	for month := 1; month <= 1000; month++ {
-		if month%2 == 0 {
-			percentLoss += 0.5
-		}
-		
-		oldCar *= (1 - percentLoss/100)
-		newCar *= (1 - percentLoss/100)
-		
+
+	months := 0
+	savings := 0
+	oldCarPrice := float64(startPriceOld)
+	newCarPrice := float64(startPriceNew)
+	currentPercent := percentLossByMonth
+
+	for {
+		months++
 		savings += savingPerMonth
-		
-		if oldCar+savings >= newCar {
-			return [2]int{month, int(math.Round(oldCar + savings - newCar))}
+
+		// increase depreciation rate every 2 months
+		if months%2 == 0 {
+			currentPercent += 0.5
+		}
+
+		// apply depreciation to both cars
+		oldCarPrice *= (1 - currentPercent/100)
+		newCarPrice *= (1 - currentPercent/100)
+
+		// check if he can afford the new car
+		available := oldCarPrice + float64(savings) - newCarPrice
+		if available >= 0 {
+			return [2]int{months, int(math.Round(available))}
 		}
 	}
-	
-	return [2]int{-1, -1}
 }
