@@ -1,24 +1,20 @@
+// solution.js
 function sumLudic(n) {
-  let ludic = [1];
-  let numbers = [];
+  const ludic = [1];
+  let array = Array.from({length: 200000}, (_, i) => i + 2);
   
-  // Generate enough numbers to find the first n ludic numbers
-  for (let i = 2; i <= 250000; i++) {
-    numbers.push(i);
-  }
-  
-  // Generate ludic numbers using sieve
-  while (ludic.length < n && numbers.length > 0) {
-    const first = numbers[0];
+  while (ludic.length < n && array.length > 0) {
+    const first = array.shift();
     ludic.push(first);
-    // Remove every first-th indexed element (keep indices where i % first !== 0)
-    numbers = numbers.filter((_, i) => i % first !== 0);
+    
+    const newArray = [];
+    for (let i = 0; i < array.length; i++) {
+      if ((i + 1) % first !== 0) {
+        newArray.push(array[i]);
+      }
+    }
+    array = newArray;
   }
   
-  // Sum the first n ludic numbers
-  let sum = 0;
-  for (let i = 0; i < n; i++) {
-    sum += ludic[i];
-  }
-  return sum;
+  return ludic.slice(0, n).reduce((sum, num) => sum + num, 0);
 }
