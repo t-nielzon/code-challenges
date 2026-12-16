@@ -1,4 +1,6 @@
-package kata
+package main
+
+import "math"
 
 func gcd(a, b int) int {
 	for b != 0 {
@@ -7,37 +9,91 @@ func gcd(a, b int) int {
 	return a
 }
 
-func CountOnes(n int) int {
-	if n <= 0 {
-		return 0
+func isPrime(n int) bool {
+	if n < 2 {
+		return false
 	}
-	count := 1
-	a := 7
+	if n == 2 {
+		return true
+	}
+	if n%2 == 0 {
+		return false
+	}
+	for i := 3; i*i <= n; i += 2 {
+		if n%i == 0 {
+			return false
+		}
+	}
+	return true
+}
+
+func an(n int) []int {
+	if n <= 0 {
+		return []int{}
+	}
+	result := make([]int, n)
+	result[0] = 7
 	for i := 2; i <= n; i++ {
-		next := a + gcd(i, a)
-		if next-a == 1 {
+		result[i-1] = result[i-2] + gcd(i, result[i-2])
+	}
+	return result
+}
+
+func gn(n int) []int {
+	if n <= 0 {
+		return []int{}
+	}
+	result := make([]int, n)
+	result[0] = 1
+
+	if n == 1 {
+		return result
+	}
+
+	a := an(n)
+	for i := 1; i < n; i++ {
+		result[i] = a[i] - a[i-1]
+	}
+	return result
+}
+
+func countOnes(n int) int {
+	g := gn(n)
+	count := 0
+	for _, v := range g {
+		if v == 1 {
 			count++
 		}
-		a = next
 	}
 	return count
 }
 
-func MaxPn(n int) int {
-	if n <= 0 {
-		return 0
-	}
+func pn(n int) []int {
+	var result []int
 	seen := make(map[int]bool)
-	primes := []int{}
-	a := 7
-	for i := 2; len(primes) < n; i++ {
-		next := a + gcd(i, a)
-		d := next - a
-		if d != 1 && !seen[d] {
-			seen[d] = true
-			primes = append(primes, d)
+
+	limit := 100
+
+	for len(result) < n {
+		g := gn(limit)
+		for _, v := range g {
+			if v != 1 && isPrime(v) && !seen[v] {
+				result = append(result, v)
+				seen[v] = true
+				if len(result) == n {
+					return result
+				}
+			}
 		}
-		a = next
+		limit = limit * 2
+	}
+	return result
+}
+
+func maxPn(n int) int {
+	primes := pn(n)
+	if len(primes) == 0 {
+		return 0
 	}
 	max := primes[0]
 	for _, p := range primes {
@@ -48,20 +104,28 @@ func MaxPn(n int) int {
 	return max
 }
 
-func AnOverAverage(n int) int {
-	if n <= 0 {
+func anOver(n int) []float64 {
+	a := an(n)
+	g := gn(n)
+	var result []float64
+
+	for i := 0; i < len(g); i++ {
+		if g[i] != 1 {
+			result = append(result, float64(a[i])/float64(i+1))
+		}
+	}
+	return result
+}
+
+func anOverAverage(n int) int {
+	aOver := anOver(n)
+	if len(aOver) == 0 {
 		return 0
 	}
-	sum := 0
-	count := 0
-	a := 7
-	for i := 2; count < n; i++ {
-		next := a + gcd(i, a)
-		if next-a != 1 {
-			sum += next / i
-			count++
-		}
-		a = next
+	sum := 0.0
+	for _, v := range aOver {
+		sum += v
 	}
-	return sum / n
+	average := sum / float64(len(aOver))
+	return int(math.Round(average))
 }
