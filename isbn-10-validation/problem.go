@@ -1,12 +1,11 @@
-// problem.go
-
 /*
 ISBN-10 Validation
 
 ISBN-10 identifiers are ten digits long. The first nine characters are digits 0-9.
 The last digit can be 0-9 or X, to indicate a value of 10.
 
-An ISBN-10 number is valid if the sum of the digits multiplied by their position modulo 11 equals zero.
+An ISBN-10 number is valid if the sum of the digits multiplied by their position
+modulo 11 equals zero.
 
 For example:
 ISBN     : 1 1 1 2 2 2 3 3 3  9
@@ -28,6 +27,5 @@ X123456788   -->  false
 package main
 
 func IsValidISBN(isbn string) bool {
-	// TODO: implement
 	return false
 }

@@ -1,5 +1,3 @@
-// solution.go
-
 package main
 
 func IsValidISBN(isbn string) bool {
@@ -7,33 +5,24 @@ func IsValidISBN(isbn string) bool {
 		return false
 	}
 
-	// first 9 characters must be digits
+	sum := 0
+
 	for i := 0; i < 9; i++ {
 		if isbn[i] < '0' || isbn[i] > '9' {
 			return false
 		}
-	}
-
-	// last character must be digit or X
-	lastChar := isbn[9]
-	if (lastChar < '0' || lastChar > '9') && lastChar != 'X' {
-		return false
-	}
-
-	// calculate sum of digit * position
-	sum := 0
-	for i := 0; i < 10; i++ {
-		var digit int
-		if i < 9 {
-			digit = int(isbn[i] - '0')
-		} else {
-			if isbn[i] == 'X' {
-				digit = 10
-			} else {
-				digit = int(isbn[i] - '0')
-			}
-		}
+		digit := int(isbn[i] - '0')
 		sum += digit * (i + 1)
+	}
+
+	lastChar := isbn[9]
+	if lastChar == 'X' {
+		sum += 10 * 10
+	} else if lastChar >= '0' && lastChar <= '9' {
+		digit := int(lastChar - '0')
+		sum += digit * 10
+	} else {
+		return false
 	}
 
 	return sum%11 == 0
