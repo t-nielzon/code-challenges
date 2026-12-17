@@ -1,53 +1,46 @@
-// solution.go
 package main
 
-import "strings"
-
-func PassphraseEncoder(text string, shift int) string {
-	// Convert to uppercase
-	text = strings.ToUpper(text)
-	
-	// Step 1, 2, 3: shift letters, replace digits, keep non-alphanumeric
+func PlayPass(s string, n int) string {
+	// step 1, 2, 3: shift letters, replace digits, keep non-alphanumeric
 	transformed := ""
-	for _, ch := range text {
+	for _, ch := range s {
 		if ch >= 'A' && ch <= 'Z' {
-			// Shift letter with circular wrap
-			pos := (((int(ch - 'A') + shift) % 26) + 26) % 26
-			shifted := rune(pos) + 'A'
+			shifted := ((ch - 'A' + rune(n)) % 26) + 'A'
 			transformed += string(shifted)
 		} else if ch >= '0' && ch <= '9' {
-			// Replace digit with complement to 9
-			digit := int(ch - '0')
+			digit := ch - '0'
 			complement := 9 - digit
-			transformed += string(rune(complement) + '0')
+			transformed += string('0' + complement)
 		} else {
-			// Keep non-alphanumeric and non-digit characters
 			transformed += string(ch)
 		}
 	}
-	
-	// Step 4: downcase odd positions, upcase even positions
-	cased := ""
+
+	// step 4: downcase letters in odd positions, upcase in even positions
+	result := ""
 	for i, ch := range transformed {
 		if ch >= 'A' && ch <= 'Z' {
-			if i%2 == 0 {
-				// Even position: upcase (already uppercase)
-				cased += string(ch)
+			if i%2 == 1 {
+				result += string(ch + 32)
 			} else {
-				// Odd position: downcase
-				cased += string(ch + 32)
+				result += string(ch)
+			}
+		} else if ch >= 'a' && ch <= 'z' {
+			if i%2 == 0 {
+				result += string(ch - 32)
+			} else {
+				result += string(ch)
 			}
 		} else {
-			// Non-letter characters remain unchanged
-			cased += string(ch)
+			result += string(ch)
 		}
 	}
-	
-	// Step 5: reverse
-	runes := []rune(cased)
+
+	// step 5: reverse the result
+	runes := []rune(result)
 	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
 		runes[i], runes[j] = runes[j], runes[i]
 	}
-	
+
 	return string(runes)
 }

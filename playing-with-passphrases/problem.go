@@ -1,4 +1,5 @@
-// problem.go
+package main
+
 /*
 Everyone knows passphrases. One can choose passphrases from poems, songs, movies names and so on but frequently
 they can be guessed due to common cultural references.
@@ -20,8 +21,6 @@ your text: "BORN IN 2015!", shift 1
 5 "!4897 Oj oSpC"
 */
 
-package main
-
-func PassphraseEncoder(text string, shift int) string {
+func PlayPass(s string, n int) string {
 	return ""
 }
