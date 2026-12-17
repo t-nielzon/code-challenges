@@ -1,13 +1,8 @@
-package kata
+package main
 
-func Alphanumeric(s string) bool {
-	if len(s) == 0 {
-		return false
-	}
-	for _, c := range s {
-		if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
-			return false
-		}
-	}
-	return true
+import "regexp"
+
+func IsAlphanumeric(s string) bool {
+	matched, _ := regexp.MatchString("^[a-zA-Z0-9]+$", s)
+	return matched
 }
