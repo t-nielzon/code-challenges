@@ -4,27 +4,22 @@ import (
 	"strconv"
 )
 
-func Smallest(n int) [3]interface{} {
+func smallest(n int) [3]int {
 	s := strconv.Itoa(n)
-	minNum := n
-	minI := 0
-	minJ := 0
+	
+	minNum := -1
+	var minI, minJ int
 	found := false
 	
 	for i := 0; i < len(s); i++ {
-		for j := 0; j < len(s); j++ {
-			// Remove digit at i
-			intermediate := s[:i] + s[i+1:]
+		temp := s[:i] + s[i+1:]
+		
+		for j := 0; j <= len(temp); j++ {
+			newS := temp[:j] + string(s[i]) + temp[j:]
+			resultNum, _ := strconv.Atoi(newS)
 			
-			// Insert at j in the intermediate string
-			result := intermediate[:j] + string(s[i]) + intermediate[j:]
-			
-			// Convert to number
-			newNum, _ := strconv.Atoi(result)
-			
-			// Update minimum (minimize number, then i, then j)
-			if !found || newNum < minNum || (newNum == minNum && i < minI) || (newNum == minNum && i == minI && j < minJ) {
-				minNum = newNum
+			if !found || resultNum < minNum {
+				minNum = resultNum
 				minI = i
 				minJ = j
 				found = true
@@ -32,5 +27,5 @@ func Smallest(n int) [3]interface{} {
 		}
 	}
 	
-	return [3]interface{}{minNum, minI, minJ}
+	return [3]int{minNum, minI, minJ}
 }
