@@ -1,46 +1,72 @@
-package kata
+package main
 
-import (
-	"sort"
-	"strconv"
-)
-
-func MysteryRange(inputString string, size int) [2]int {
+func MysteryRange(inputString string, n int) [2]int {
 	var numbers []int
+	seen := make(map[int]bool)
 	
-	var parse func(int, int) bool
-	parse = func(index int, remaining int) bool {
-		if remaining == 0 {
-			return index == len(inputString)
-		}
-		
-		if index >= len(inputString) {
-			return false
-		}
-		
-		for end := index + 1; end <= len(inputString); end++ {
-			numStr := inputString[index:end]
-			
-			// skip numbers with leading zeros (except "0" itself)
-			if len(numStr) > 1 && numStr[0] == '0' {
-				continue
+	if backtrack(inputString, 0, n, []int{}, seen, &numbers) {
+		min, max := numbers[0], numbers[0]
+		for _, num := range numbers {
+			if num < min {
+				min = num
 			}
-			
-			num, _ := strconv.Atoi(numStr)
-			numbers = append(numbers, num)
-			
-			if parse(end, remaining-1) {
+			if num > max {
+				max = num
+			}
+		}
+		return [2]int{min, max}
+	}
+	
+	return [2]int{0, 0}
+}
+
+func backtrack(s string, idx int, remaining int, current []int, seen map[int]bool, result *[]int) bool {
+	if remaining == 0 {
+		if idx == len(s) {
+			// validate consecutive range
+			min, max := current[0], current[0]
+			for _, num := range current {
+				if num < min {
+					min = num
+				}
+				if num > max {
+					max = num
+				}
+			}
+			if max-min+1 == len(current) {
+				*result = current
 				return true
 			}
-			
-			numbers = numbers[:len(numbers)-1]
 		}
-		
 		return false
 	}
 	
-	parse(0, size)
+	if idx >= len(s) {
+		return false
+	}
 	
-	sort.Ints(numbers)
-	return [2]int{numbers[0], numbers[len(numbers)-1]}
+	for endIdx := idx + 1; endIdx <= len(s); endIdx++ {
+		numStr := s[idx:endIdx]
+		
+		// skip leading zeros
+		if len(numStr) > 1 && numStr[0] == '0' {
+			continue
+		}
+		
+		num := 0
+		for _, ch := range numStr {
+			num = num*10 + int(ch-'0')
+		}
+		
+		if !seen[num] {
+			seen[num] = true
+			newCurrent := append(current, num)
+			if backtrack(s, endIdx, remaining-1, newCurrent, seen, result) {
+				return true
+			}
+			delete(seen, num)
+		}
+	}
+	
+	return false
 }
