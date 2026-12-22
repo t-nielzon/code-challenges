@@ -1,54 +1,48 @@
-package main
+package solution
 
 func CountBlackSquares(width, height, resolution int64) int64 {
 	if width == 0 || height == 0 {
 		return 0
 	}
 
-	fullBlocksX := width / resolution
-	fullBlocksY := height / resolution
-	remainderW := width % resolution
-	remainderH := height % resolution
+	fullCols := width / resolution
+	fullRows := height / resolution
+	partialCol := width % resolution
+	partialRow := height % resolution
 
-	var total int64 = 0
+	var count int64 = 0
 
-	// Main region: fullBlocksX * fullBlocksY blocks of size resolution x resolution
-	total += blackBlocks(fullBlocksX, fullBlocksY) * resolution * resolution
+	// count black squares from full rows
+	evenRows := (fullRows + 1) / 2
+	oddRows := fullRows / 2
+	count += evenRows * (fullCols / 2) * resolution * resolution
+	count += oddRows * ((fullCols + 1) / 2) * resolution * resolution
 
-	// Right strip: remainderW * fullBlocksY blocks of size remainderW x resolution
-	if remainderW > 0 {
-		var blackCount int64
-		if fullBlocksX%2 == 0 {
-			blackCount = fullBlocksY / 2
+	// count black squares from partial row (if any)
+	if partialRow > 0 {
+		j := fullRows
+		if j%2 == 0 {
+			count += (fullCols / 2) * resolution * partialRow
+			if fullCols%2 == 1 {
+				count += partialCol * partialRow
+			}
 		} else {
-			blackCount = (fullBlocksY + 1) / 2
+			count += ((fullCols + 1) / 2) * resolution * partialRow
+			if fullCols%2 == 0 {
+				count += partialCol * partialRow
+			}
 		}
-		total += blackCount * remainderW * resolution
 	}
 
-	// Bottom strip: fullBlocksX * remainderH blocks of size resolution x remainderH
-	if remainderH > 0 {
-		var blackCount int64
-		if fullBlocksY%2 == 0 {
-			blackCount = fullBlocksX / 2
+	// count black squares from partial column in full rows (if any)
+	if partialCol > 0 {
+		i := fullCols
+		if i%2 == 0 {
+			count += (fullRows / 2) * partialCol * resolution
 		} else {
-			blackCount = (fullBlocksX + 1) / 2
-		}
-		total += blackCount * resolution * remainderH
-	}
-
-	// Corner: remainderW x remainderH block
-	if remainderW > 0 && remainderH > 0 {
-		if (fullBlocksX+fullBlocksY)%2 == 1 {
-			total += remainderW * remainderH
+			count += ((fullRows + 1) / 2) * partialCol * resolution
 		}
 	}
 
-	return total
-}
-
-// blackBlocks returns count of black squares in an m x n checkerboard
-// where top-left is white and each unit is a single square
-func blackBlocks(m, n int64) int64 {
-	return ((n + 1) / 2) * (m / 2) + (n / 2) * ((m + 1) / 2)
+	return count
 }
