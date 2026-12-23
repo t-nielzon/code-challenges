@@ -1,39 +1,28 @@
-/*
-The description is rather long but you are given all needed formulas (almost:-)
+package main
 
-John has bought a bike but before going moutain biking he wants us to do a few simulations.
+/*
+The Cyclist's Training - 5 kyu
+
+John has bought a bike but before going mountain biking he wants us to do a few simulations.
 
 He gathered information:
+- His trip will consist of an ascent of dTot kilometers with an average slope of slope percent
+- John's mass is constant MASS = 80 (kg)
+- His power at the start of the trip is WATTS0 = 225 (watts)
+- When he starts climbing at t = 0 his initial speed is v0 (km/h)
+- His initial acceleration gamma is 0 (km/h/min)
+- Time step is DELTA_T = 1.0 / 60.0 (in minutes)
 
-- His trip will consist of an ascent of dTot kilometers with an average slope of slope percent 
-- We suppose that: there is no wind, John's mass is constant MASS = 80 (kg), his power (generated at time t by pedaling and measured in watts)
-at the start of the trip is WATTS0 = 225 (watts)
-- We don't take account of the rolling resistance
-- When he starts climbing at t = 0 his initial speed (pushed start) is v0 (km/h)
-- His initial acceleration gamma is 0.
-gamma is in km/h/min at time t. It is the number of kilometers per hour he gains or loses in the next minute. 
-- Our time step is DELTA_T = 1.0 / 60.0 (in minutes)
+Physics:
+- Speed at (t + DELTA_T) = Speed at t + gamma * DELTA_T
+- Distance at (t + DELTA_T) = Distance at t + speed * DELTA_T / 60.0
+- Power loss: watts = watts - D_WATTS * DELTA_T
+- Acceleration has three components:
+  1) Gravity effect on ascent: -GRAVITY_ACC * function(slope)
+  2) Air drag: -DRAG * abs(v) * abs(v) / MASS
+  3) Thrust from pedaling: +G_THRUST * watts / (v * MASS) if watts > 0 and v > 0
 
-Furthermore (constants in uppercase are given below):
-
- - Because of tiredness, he loses D_WATTS * DELTA_T of power at each DELTA_T. 
- - calcul of acceleration:
-  
-  Acceleration has three components:
-    - 1) on an ascent where the slope is slope the effect of earth gravity is given by:
-    - GRAVITY_ACC * function(slope)
-    (Beware: here the slope is a percentage, it is not an angle. You have to determine function(slope)).
-
-    - 2) air drag is 
-    - DRAG * abs(v) * abs(v) / MASS where v is his current speed
-
-    - 3) if his power and his speed are both strictly positive we add the thrust (by pedaling) which is: 
-    + G_THRUST * watts / (v * MASS) where watts is his current power
-
-    - 4) if his total acceleration is <= 1e-5 we set acceleration to 0
- - If v - 3.0 <= 1e-2 John gives up
-
-Constants:
+Physical Constants:
 GRAVITY_ACC = 9.81 * 3.6 * 60.0
 DRAG = 60.0 * 0.3 / 3.6
 DELTA_T = 1.0 / 60.0
@@ -42,21 +31,9 @@ MASS = 80.0
 WATTS0 = 225.0
 D_WATTS = 0.5
 
-Parameters:
-double dTot - distance to travel in km
-double v0 - initial speed km/h
-double slope - ascent in percentage
-
-Variables:
-t - time
-gamma - total acceleration with its 3 components
-v - speed
-d - distance travelled
-watts - biker's power
-
 Task:
-Write function temps(v0, slope, dTot) which returns as a rounded integer the time t in minutes needed to travel dTot. 
-If John gives up return -1.
+Write function temps(v0, slope, dTot) which returns the time in minutes needed to travel dTot.
+If John gives up (speed too low), return -1.
 
 Examples:
 temps(30, 5, 30) -> 114
@@ -64,8 +41,7 @@ temps(30, 20, 30) -> -1
 temps(30, 8, 20) -> 110
 */
 
-package main
-
 func temps(v0, slope, dTot float64) int {
+	// TODO: Implement the cyclist simulation
 	return 0
 }
