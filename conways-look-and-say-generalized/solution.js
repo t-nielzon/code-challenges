@@ -1,12 +1,19 @@
-function lookSay(num) {
-  const s = String(num);
+function lookAndSay(n) {
+  const str = String(n);
   let result = '';
   let i = 0;
-  while (i < s.length) {
-    let j = i;
-    while (j < s.length && s[j] === s[i]) j++;
-    result += (j - i) + s[i];
-    i = j;
+  
+  while (i < str.length) {
+    const digit = str[i];
+    let count = 1;
+    
+    while (i + count < str.length && str[i + count] === digit) {
+      count++;
+    }
+    
+    result += count + digit;
+    i += count;
   }
-  return Number(result);
+  
+  return parseInt(result);
 }
