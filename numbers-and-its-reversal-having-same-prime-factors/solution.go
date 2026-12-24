@@ -1,45 +1,50 @@
-// solution.go
 package main
 
-import "sort"
-
-func sameFactRev(nMax int) []int {
-	result := []int{}
+func SameFactRev(nMax int) []int {
+	var result []int
 	
 	for n := 2; n < nMax; n++ {
 		if isPalindrome(n) {
 			continue
 		}
 		
-		factors := getPrimeFactors(n)
-		reversed := reverse(n)
-		reverseFactors := getPrimeFactors(reversed)
+		factorsN := getUniquePrimeFactors(n)
+		rev := reverseNumber(n)
+		factorsRev := getUniquePrimeFactors(rev)
 		
-		if factorsEqual(factors, reverseFactors) {
+		if mapsEqual(factorsN, factorsRev) {
 			result = append(result, n)
 		}
 	}
 	
-	sort.Ints(result)
 	return result
 }
 
-func getPrimeFactors(n int) map[int]bool {
+func isPalindrome(n int) bool {
+	return n == reverseNumber(n)
+}
+
+func reverseNumber(n int) int {
+	rev := 0
+	for n > 0 {
+		rev = rev*10 + n%10
+		n /= 10
+	}
+	return rev
+}
+
+func getUniquePrimeFactors(n int) map[int]bool {
 	factors := make(map[int]bool)
 	
-	if n%2 == 0 {
+	for n%2 == 0 {
 		factors[2] = true
-		for n%2 == 0 {
-			n /= 2
-		}
+		n /= 2
 	}
 	
 	for i := 3; i*i <= n; i += 2 {
-		if n%i == 0 {
+		for n%i == 0 {
 			factors[i] = true
-			for n%i == 0 {
-				n /= i
-			}
+			n /= i
 		}
 	}
 	
@@ -50,25 +55,12 @@ func getPrimeFactors(n int) map[int]bool {
 	return factors
 }
 
-func reverse(n int) int {
-	result := 0
-	for n > 0 {
-		result = result*10 + n%10
-		n /= 10
-	}
-	return result
-}
-
-func isPalindrome(n int) bool {
-	return n == reverse(n)
-}
-
-func factorsEqual(f1, f2 map[int]bool) bool {
-	if len(f1) != len(f2) {
+func mapsEqual(m1, m2 map[int]bool) bool {
+	if len(m1) != len(m2) {
 		return false
 	}
-	for key := range f1 {
-		if !f2[key] {
+	for k := range m1 {
+		if !m2[k] {
 			return false
 		}
 	}
