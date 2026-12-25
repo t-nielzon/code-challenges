@@ -1,21 +1,22 @@
 /*
-## Steganography Part 1
+Steganography Part 1
 
-Concealing a message within RGB image pixels using Least Significant Bit (LSB) Insertion.
+Part 1 of a series using Steganography on RGB image pixels.
 
-Your function takes a message string and builds a bitmask array that is applied to the pixels array,
-returning the modified pixel values.
+Steganography is the practice of concealing a message within another medium.
+
+In this case, we'll be taking a message string, and concealing it inside of RGB (Red, Green, Blue) Image Pixels using Least Significant Bit (LSB) Insertion.
+
+Your function will take the string msg and build a Bitmask array that is then applied to the pixels array, returning the modified pixel values.
 
 Notes:
-- pixels inner arrays always have length 3 (Red, Green, Blue)
-- Return nil if there aren't enough pixels to conceal the message
-- Remaining pixels after the message should be left unmodified
-- The last color of every 3rd pixel (B channel of pixels 2, 5, 8, etc.) should not be modified
-- Each character is converted to 8-bit binary and applied MSB-first to color values
+1. You can assume that the pixels inner arrays always have a length of 3 (for Red, Green, Blue).
+2. Your code should return nil if there aren't enough pixels to conceal the message.
+   - If the message has been fully concealed and there are remaining pixels, the remaining pixels should be left unmodified.
+3. Since bytes are 8 bits long and pixels are in groups of 3, the last color of every 3rd array/group of pixels should not be modified.
 */
-
 package main
 
-func EncodeSteganography(msg string, pixels [][]int) [][]int {
-	// placeholder
+func HiddenMessage(msg string, pixels [][]int) [][]int {
+	return nil
 }
