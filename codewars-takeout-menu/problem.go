@@ -1,35 +1,29 @@
+package main
+
 /*
-## CodeWars Takeout Menu
+CodeWars Takeout Menu (5 kyu)
 
-Your task at the CodeWars restaurant is to answer phone calls and take customer
-orders, telling them the final cost at the end of each phone call. The catch
-with this kata though is that it uses channels to communicate with your
-Solution rather than the typical single function call and return.
+You are taking customer orders via channels. The customer communicates through the hear channel,
+and you respond via the speak channel.
 
-### Customer Dialogue:
-- The customer will always open the conversation with `place an order`
-- The customer may ask for a `price {item}`
-- The customer confirms they want an item by saying `order {item}`
-- The customer may ask for an item that is not on the menu
-- The order ends when the customer says `that is all`
+Customer Dialogue:
+- Opens with "place an order"
+- May ask for "price {item}"
+- Confirms order with "order {item}"
+- May ask for items not on the menu
+- Ends with "that is all"
 
-### Expected Responses:
-- Respond with `ok` for
-  - `place an order`
-  - `order {item}` - (`unavailable` if not on the menu)
-- Respond with the price as a string for
-  - `price {item}` - (`unavailable` if not on the menu)
-  - `that is all`
-- Respond to `goodbye` with `goodbye`
+Expected Responses:
+- Respond with "ok" for "place an order" and "order {item}" (or "unavailable" if not on menu)
+- Respond with price as string for "price {item}" (or "unavailable" if not on menu)
+- Respond with total cost for "that is all"
+- Respond with "goodbye" for "goodbye"
 
-### When to stop
-Continue to take orders until you receive on the `done` channel.
+Stop when receiving on the done channel.
 
-There is a preloaded function GetMenu() that returns a map[string]float32
-containing the full menu + pricing.
+Note: GetMenu() is preloaded and returns map[string]float32 with menu items and prices.
 */
 
-package kata
-
-func TakeOrders(hear <-chan string, say chan<- string, done <-chan bool) {
+func TakeOrder(hear <-chan string, speak chan<- string, done <-chan bool) {
+	// TODO: implement
 }

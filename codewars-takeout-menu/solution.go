@@ -1,41 +1,40 @@
-package kata
+package main
 
 import (
 	"fmt"
 	"strings"
 )
 
-func TakeOrders(hear <-chan string, say chan<- string, done <-chan bool) {
+func TakeOrder(hear <-chan string, speak chan<- string, done <-chan bool) {
 	menu := GetMenu()
-	var total float64
+	total := 0.0
+
 	for {
 		select {
 		case <-done:
 			return
-		case msg := <-hear:
-			switch {
-			case msg == "place an order":
-				total = 0
-				say <- "ok"
-			case msg == "that is all":
-				say <- fmt.Sprintf("%.2f", total)
-			case msg == "goodbye":
-				say <- "goodbye"
-			case strings.HasPrefix(msg, "price "):
-				item := strings.TrimPrefix(msg, "price ")
-				if p, ok := menu[item]; ok {
-					say <- fmt.Sprintf("%.2f", p)
+		case message := <-hear:
+			if message == "place an order" {
+				speak <- "ok"
+			} else if strings.HasPrefix(message, "price ") {
+				item := strings.TrimPrefix(message, "price ")
+				if price, exists := menu[item]; exists {
+					speak <- fmt.Sprintf("%.2f", price)
 				} else {
-					say <- "unavailable"
+					speak <- "unavailable"
 				}
-			case strings.HasPrefix(msg, "order "):
-				item := strings.TrimPrefix(msg, "order ")
-				if p, ok := menu[item]; ok {
-					total += float64(p)
-					say <- "ok"
+			} else if strings.HasPrefix(message, "order ") {
+				item := strings.TrimPrefix(message, "order ")
+				if price, exists := menu[item]; exists {
+					total += float64(price)
+					speak <- "ok"
 				} else {
-					say <- "unavailable"
+					speak <- "unavailable"
 				}
+			} else if message == "that is all" {
+				speak <- fmt.Sprintf("%.2f", total)
+			} else if message == "goodbye" {
+				speak <- "goodbye"
 			}
 		}
 	}
