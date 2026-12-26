@@ -1,19 +1,13 @@
-package kata
+package main
 
 func PartsSums(ls []int) []int {
-	total := 0
-	for _, v := range ls {
-		total += v
-	}
-
 	result := make([]int, len(ls)+1)
-	result[0] = total
-
-	sum := total
-	for i, v := range ls {
-		sum -= v
-		result[i+1] = sum
+	sum := 0
+	
+	for i := len(ls) - 1; i >= 0; i-- {
+		sum += ls[i]
+		result[i] = sum
 	}
-
+	
 	return result
 }
