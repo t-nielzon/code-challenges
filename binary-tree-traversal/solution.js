@@ -1,43 +1,25 @@
-// solution.js
-
-function preorder(root) {
-  const result = [];
-  
-  function traverse(node) {
-    if (!node) return;
-    result.push(node.data);
-    traverse(node.left);
-    traverse(node.right);
-  }
-  
-  traverse(root);
+function preOrder(node) {
+  if (node === undefined) return [];
+  const result = [node.data];
+  if (node.left !== undefined) result.push(...preOrder(node.left));
+  if (node.right !== undefined) result.push(...preOrder(node.right));
   return result;
 }
 
-function inorder(root) {
+function inOrder(node) {
+  if (node === undefined) return [];
   const result = [];
-  
-  function traverse(node) {
-    if (!node) return;
-    traverse(node.left);
-    result.push(node.data);
-    traverse(node.right);
-  }
-  
-  traverse(root);
+  if (node.left !== undefined) result.push(...inOrder(node.left));
+  result.push(node.data);
+  if (node.right !== undefined) result.push(...inOrder(node.right));
   return result;
 }
 
-function postorder(root) {
+function postOrder(node) {
+  if (node === undefined) return [];
   const result = [];
-  
-  function traverse(node) {
-    if (!node) return;
-    traverse(node.left);
-    traverse(node.right);
-    result.push(node.data);
-  }
-  
-  traverse(root);
+  if (node.left !== undefined) result.push(...postOrder(node.left));
+  if (node.right !== undefined) result.push(...postOrder(node.right));
+  result.push(node.data);
   return result;
 }
