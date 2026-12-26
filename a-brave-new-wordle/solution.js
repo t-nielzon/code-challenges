@@ -1,22 +1,22 @@
-function wordle(guess, answer) {
+function wordle(guess, solution) {
   const result = Array(5).fill('');
+  const solutionLetters = solution.split('');
   
-  // First pass: mark greens and collect remaining letter counts from answer
-  const remaining = {};
+  // First pass: mark greens and remove matched letters from solution
   for (let i = 0; i < 5; i++) {
-    if (guess[i] === answer[i]) {
+    if (guess[i] === solution[i]) {
       result[i] = 'g';
-    } else {
-      remaining[answer[i]] = (remaining[answer[i]] || 0) + 1;
+      solutionLetters[i] = null;
     }
   }
   
-  // Second pass: mark yellows and blacks for non-green positions
+  // Second pass: mark yellows and blacks
   for (let i = 0; i < 5; i++) {
     if (result[i] === '') {
-      if (remaining[guess[i]] && remaining[guess[i]] > 0) {
+      const letterIndex = solutionLetters.indexOf(guess[i]);
+      if (letterIndex !== -1) {
         result[i] = 'y';
-        remaining[guess[i]]--;
+        solutionLetters[letterIndex] = null;
       } else {
         result[i] = 'b';
       }
