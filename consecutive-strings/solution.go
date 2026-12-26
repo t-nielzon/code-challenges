@@ -1,26 +1,22 @@
 package main
 
+import "strings"
+
 func LongestConsec(strarr []string, k int) string {
 	n := len(strarr)
-	
+
 	if n == 0 || k > n || k <= 0 {
 		return ""
 	}
-	
-	var longestStr string
-	maxLen := 0
-	
+
+	var longest string
+
 	for i := 0; i <= n-k; i++ {
-		var concat string
-		for j := i; j < i+k; j++ {
-			concat += strarr[j]
-		}
-		
-		if len(concat) > maxLen {
-			maxLen = len(concat)
-			longestStr = concat
+		consecutive := strings.Join(strarr[i:i+k], "")
+		if len(consecutive) > len(longest) {
+			longest = consecutive
 		}
 	}
-	
-	return longestStr
+
+	return longest
 }

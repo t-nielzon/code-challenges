@@ -3,28 +3,19 @@ package main
 /*
 Consecutive strings
 
-You are given an array(list) of strings and an integer k.
-Your task is to return the first longest string consisting of k consecutive strings taken in the array.
+You are given an array(list) strarr of strings and an integer k. Your task is to return the first longest string
+consisting of k consecutive strings taken in the array.
+
+n being the length of the string array, if n = 0 or k > n or k <= 0 return "".
 
 Examples:
 strarr = ["tree", "foling", "trashy", "blue", "abcdef", "uvwxyz"], k = 2
+Result: "folingtrashy" (longest of the concatenations)
 
-Concatenate consecutive strings of strarr by 2:
-- treefoling (length 10)
-- folingtrashy (length 12)
-- trashyblue (length 10)
-- blueabcdef (length 10)
-- abcdefuvwxyz (length 12)
-
-Two strings are longest: "folingtrashy" and "abcdefuvwxyz".
-The first is "folingtrashy", so longest_consec(strarr, 2) returns "folingtrashy".
-
-Rules:
-- n being the length of the string array
-- if n = 0 or k > n or k <= 0 return ""
+strarr = ["zone", "abigail", "theta", "form", "libe", "zas", "theta", "abigail"], k = 2
+Result: "abigailtheta"
 */
 
 func LongestConsec(strarr []string, k int) string {
-	// TODO: implement
-	return ""
+
 }
