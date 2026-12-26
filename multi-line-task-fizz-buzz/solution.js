@@ -1,3 +1,1 @@
-function fizzBuzz(n) {
-  return n%15===0?'fizzbuzz':n%5===0?'buzz':n%3===0?'fizz':n;
-}
+function fizzBuzz(n){return n%15?n%5?n%3?n:'fizz':'buzz':'fizzbuzz'}
