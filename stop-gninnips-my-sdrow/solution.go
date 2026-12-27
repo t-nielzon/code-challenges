@@ -3,19 +3,17 @@ package main
 import "strings"
 
 func SpinWords(str string) string {
-	words := strings.Split(str, " ")
+	words := strings.Fields(str)
+	
 	for i, word := range words {
 		if len(word) >= 5 {
-			words[i] = reverseString(word)
+			runes := []rune(word)
+			for j, k := 0, len(runes)-1; j < k; j, k = j+1, k-1 {
+				runes[j], runes[k] = runes[k], runes[j]
+			}
+			words[i] = string(runes)
 		}
 	}
+	
 	return strings.Join(words, " ")
-}
-
-func reverseString(s string) string {
-	runes := []rune(s)
-	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
-		runes[i], runes[j] = runes[j], runes[i]
-	}
-	return string(runes)
 }
