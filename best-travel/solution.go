@@ -1,28 +1,36 @@
 package main
 
-func chooseBestSum(t int, k int, ls []int) int {
-	result := -1
+func ChooseBestSum(t int, k int, ls []int) int {
+	maxSum := -1
 	
-	var findCombinations func(index int, count int, sum int)
-	findCombinations = func(index int, count int, sum int) {
-		if count == k {
-			if sum <= t && sum > result {
-				result = sum
+	var findCombinations func(index int, count int, currentSum int)
+	findCombinations = func(index int, count int, currentSum int) {
+		// prune if we've already exceeded the limit
+		if currentSum > t {
+			return
+		}
+		
+		// base case: we've selected k towns
+		if count == 0 {
+			if currentSum > maxSum {
+				maxSum = currentSum
 			}
 			return
 		}
 		
-		if index >= len(ls) || len(ls)-index < k-count {
+		// not enough towns left to select
+		if index >= len(ls) {
 			return
 		}
 		
-		// include current distance
-		findCombinations(index+1, count+1, sum+ls[index])
+		// try including the current town
+		findCombinations(index+1, count-1, currentSum+ls[index])
 		
-		// exclude current distance
-		findCombinations(index+1, count, sum)
+		// try excluding the current town
+		findCombinations(index+1, count, currentSum)
 	}
 	
-	findCombinations(0, 0, 0)
-	return result
+	findCombinations(0, k, 0)
+	
+	return maxSum
 }
