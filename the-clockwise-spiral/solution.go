@@ -1,47 +1,53 @@
 package main
 
-func createSpiral(N int) [][]int {
-	if N < 1 {
+func createSpiral(n interface{}) [][]int {
+	num, ok := n.(int)
+	if !ok {
 		return [][]int{}
 	}
 
-	matrix := make([][]int, N)
-	for i := range matrix {
-		matrix[i] = make([]int, N)
+	if num < 1 {
+		return [][]int{}
 	}
 
-	num := 1
-	top, bottom, left, right := 0, N-1, 0, N-1
+	matrix := make([][]int, num)
+	for i := range matrix {
+		matrix[i] = make([]int, num)
+	}
+
+	top, bottom := 0, num-1
+	left, right := 0, num-1
+	counter := 1
 
 	for top <= bottom && left <= right {
-		// fill right
+		// fill top row left to right
 		for col := left; col <= right; col++ {
-			matrix[top][col] = num
-			num++
+			matrix[top][col] = counter
+			counter++
 		}
 		top++
 
-		// fill down
+		// fill right column top to bottom
 		for row := top; row <= bottom; row++ {
-			matrix[row][right] = num
-			num++
+			matrix[row][right] = counter
+			counter++
 		}
 		right--
 
-		// fill left
+		// fill bottom row right to left
 		if top <= bottom {
 			for col := right; col >= left; col-- {
-				matrix[bottom][col] = num
-				num++
+				matrix[bottom][col] = counter
+				counter++
 			}
 			bottom--
 		}
 
-		// fill up
+		// fill left column bottom to top
 		if left <= right {
 			for row := bottom; row >= top; row-- {
-				matrix[row][left] = num
-				num++
+				matrix[row][left] = counter
+				counter++
 			}
 			left++
 		}
