@@ -1,28 +1,34 @@
-package main
+// package main
 
-// PaperFold returns a function that generates successive values of the paper folding sequence
-func PaperFold() func() int {
-	sequence := []int{1}
-	index := 0
-
-	return func() int {
-		// expand sequence as needed
-		for len(sequence) <= index {
-			newSeq := make([]int, len(sequence)*2+1)
-			copy(newSeq, sequence)
-			newSeq[len(sequence)] = 1
-
-			// mirror with bit flip: reverse(NOT(previous))
-			prevLen := len(sequence)
-			for i := 0; i < prevLen; i++ {
-				newSeq[prevLen+1+i] = 1 - sequence[prevLen-1-i]
+func PaperFold() <-chan int {
+	ch := make(chan int)
+	go func() {
+		defer close(ch)
+		
+		seq := []int{1}
+		
+		// build levels using the recurrence: S_n+1 = S_n + [1] + reverse(negate(S_n))
+		for len(seq) < 1000000 {
+			new_seq := make([]int, 0, len(seq)*2+1)
+			
+			// append current sequence
+			new_seq = append(new_seq, seq...)
+			
+			// append center bit (always 1 for paperfolding)
+			new_seq = append(new_seq, 1)
+			
+			// append reversed, negated sequence
+			for j := len(seq) - 1; j >= 0; j-- {
+				new_seq = append(new_seq, 1-seq[j])
 			}
-
-			sequence = newSeq
+			
+			seq = new_seq
 		}
-
-		result := sequence[index]
-		index++
-		return result
-	}
+		
+		// send all generated values
+		for _, val := range seq {
+			ch <- val
+		}
+	}()
+	return ch
 }
