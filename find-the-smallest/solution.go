@@ -1,28 +1,28 @@
-package main
+package kata
 
 import (
 	"strconv"
 )
 
-func smallest(n int) [3]int {
+func Smallest(n int) [3]int {
 	s := strconv.Itoa(n)
 	
-	minNum := -1
-	var minI, minJ int
-	found := false
+	minNum := n
+	minI := 0
+	minJ := 0
 	
 	for i := 0; i < len(s); i++ {
-		temp := s[:i] + s[i+1:]
-		
-		for j := 0; j <= len(temp); j++ {
-			newS := temp[:j] + string(s[i]) + temp[j:]
-			resultNum, _ := strconv.Atoi(newS)
+		for j := 0; j < len(s); j++ {
+			remaining := s[:i] + s[i+1:]
+			digit := string(s[i])
 			
-			if !found || resultNum < minNum {
-				minNum = resultNum
+			newStr := remaining[:j] + digit + remaining[j:]
+			num, _ := strconv.Atoi(newStr)
+			
+			if num < minNum || (num == minNum && (i < minI || (i == minI && j < minJ))) {
+				minNum = num
 				minI = i
 				minJ = j
-				found = true
 			}
 		}
 	}
