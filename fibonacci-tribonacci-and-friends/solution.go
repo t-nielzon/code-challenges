@@ -5,21 +5,21 @@ func Xbonacci(signature []int, n int) []int {
 		return []int{}
 	}
 
-	result := make([]int, n)
+	result := make([]int, 0, n)
 
-	// Copy signature into result (up to n elements)
+	// add initial signature elements
 	for i := 0; i < len(signature) && i < n; i++ {
-		result[i] = signature[i]
+		result = append(result, signature[i])
 	}
 
-	// Generate remaining elements
-	sigLen := len(signature)
-	for i := sigLen; i < n; i++ {
+	// generate remaining elements by summing the last len(signature) elements
+	for len(result) < n {
 		sum := 0
-		for j := i - sigLen; j < i; j++ {
-			sum += result[j]
+		start := len(result) - len(signature)
+		for i := start; i < len(result); i++ {
+			sum += result[i]
 		}
-		result[i] = sum
+		result = append(result, sum)
 	}
 
 	return result
