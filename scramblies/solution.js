@@ -1,18 +1,16 @@
 function scramble(str1, str2) {
-  if (str2.length > str1.length) return false;
-  
-  const charCount = {};
+  const freq = {};
   
   for (const char of str1) {
-    charCount[char] = (charCount[char] || 0) + 1;
+    freq[char] = (freq[char] || 0) + 1;
   }
   
   for (const char of str2) {
-    if (!charCount[char]) return false;
-    charCount[char]--;
+    if (!freq[char] || freq[char] === 0) {
+      return false;
+    }
+    freq[char]--;
   }
   
   return true;
 }
-
-module.exports = { scramble };
