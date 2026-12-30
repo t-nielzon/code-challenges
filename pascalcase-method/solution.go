@@ -1,13 +1,25 @@
-package main
+package solution
 
 import "strings"
 
-func PascalCase(str string) string {
-	words := strings.Fields(str)
-	for i, word := range words {
+/*
+Write a method that converts a string to PascalCase.
+All words must have their first letter capitalized and spaces must be removed.
+
+Examples (input --> output):
+"hello case" --> "HelloCase"
+"pascal case word" --> "PascalCaseWord"
+*/
+
+func CamelCase(str string) string {
+	words := strings.Split(str, " ")
+	result := ""
+	
+	for _, word := range words {
 		if len(word) > 0 {
-			words[i] = strings.ToUpper(string(word[0])) + strings.ToLower(word[1:])
+			result += strings.ToUpper(word[:1]) + word[1:]
 		}
 	}
-	return strings.Join(words, "")
+	
+	return result
 }

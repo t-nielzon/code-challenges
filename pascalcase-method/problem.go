@@ -1,19 +1,16 @@
-/*
-PascalCase Method
-Difficulty: 6 kyu
+package solution
 
-Write a method (or function, depending on the language) that converts a string to PascalCase,
-that is, all words must have their first letter capitalized and spaces must be removed.
+import "strings"
+
+/*
+Write a method that converts a string to PascalCase.
+All words must have their first letter capitalized and spaces must be removed.
 
 Examples (input --> output):
 "hello case" --> "HelloCase"
 "pascal case word" --> "PascalCaseWord"
 */
 
-package main
-
-import "strings"
-
-func PascalCase(str string) string {
-
+func CamelCase(str string) string {
+	// solution here
 }
