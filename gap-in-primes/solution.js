@@ -8,7 +8,7 @@ function gap(g, m, n) {
     }
     return true;
   }
-  
+
   let prevPrime = null;
   
   for (let i = m; i <= n; i++) {
