@@ -1,9 +1,10 @@
-function board(squares, width) {
+// solution.js
+function generateTableString(array, width) {
   const rows = [];
   
-  for (let i = 0; i < squares.length; i += width) {
-    const row = squares.slice(i, i + width);
-    const formattedRow = row.map(cell => ` ${cell} `).join('|');
+  for (let i = 0; i < array.length; i += width) {
+    const row = array.slice(i, i + width);
+    const formattedRow = ' ' + row.join(' | ') + ' ';
     rows.push(formattedRow);
   }
   
